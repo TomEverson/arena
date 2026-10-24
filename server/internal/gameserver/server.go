@@ -128,7 +128,7 @@ func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {
 }
 
 // handleCreateRoom starts a new room and returns its code: the link is /?room=<code>.
-// The optional JSON body {"mode": "ffa" | "practice"} picks the mode (default ffa).
+// The optional JSON body {"mode": "ffa" | "duel" | "practice"} picks the mode (default ffa).
 func (s *Server) handleCreateRoom(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Mode string `json:"mode"`

@@ -17,7 +17,7 @@ LoadCredential=cert:/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.
 LoadCredential=key:/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/{{GAME_HOST}}/{{GAME_HOST}}.key
 # TCP 8080 is only for Caddy on this machine (the room API over https, and the WebSocket the
 # test tools use). UDP 443 is open to the world: that is where players are.
-ExecStart=/opt/arena/arena-server --addr=127.0.0.1:8080 --wt-addr=:443 --wt-cert=%d/cert --wt-key=%d/key --level=/opt/arena/levels/ffa.json --practice-level=/opt/arena/levels/greybox.json --allowed-origins=${ALLOWED_ORIGINS}
+ExecStart=/opt/arena/arena-server --addr=127.0.0.1:8080 --wt-addr=:443 --wt-cert=%d/cert --wt-key=%d/key --level=/opt/arena/levels/ffa.json --practice-level=/opt/arena/levels/greybox.json --duel-level=/opt/arena/levels/yard.json --allowed-origins=${ALLOWED_ORIGINS}
 Restart=always
 RestartSec=2
 # Port 443 is a low port: allow binding it, and nothing else.

@@ -20,6 +20,16 @@ func TestLoadGreybox(t *testing.T) {
 	}
 }
 
+func TestLoadYard(t *testing.T) {
+	lv, err := Load("../../../levels/yard.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if lv.Name != "yard" || len(lv.Spawns) != 6 || len(lv.Collision.Ramps) != 4 {
+		t.Fatalf("unexpected yard: name %q, %d spawns, %d ramps", lv.Name, len(lv.Spawns), len(lv.Collision.Ramps))
+	}
+}
+
 func TestGreyboxHasRechargePickupsWithStandingRoom(t *testing.T) {
 	lv, err := Load("../../../levels/greybox.json")
 	if err != nil {

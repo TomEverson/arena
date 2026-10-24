@@ -222,9 +222,21 @@
         font-size: 16px;
         color: #ffb0a0;
       }
-      #killfeed {
+      /* The minimap (minimap.ts): a circle in the top right, the kill feed below it. */
+      #minimap {
         position: fixed;
         top: 12px;
+        right: 16px;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0.92;
+      }
+      #killfeed {
+        position: fixed;
+        top: 214px; /* below the minimap */
         right: 16px;
         display: flex;
         flex-direction: column;
@@ -556,6 +568,7 @@
         display: block;
       }
       #menu.joining #play-ffa,
+      #menu.joining #play-duel,
       #menu.joining #play-practice {
         display: none;
       }
@@ -695,6 +708,10 @@
           Play FFA
           <small>6-minute free-for-all. Share the link to bring friends.</small>
         </button>
+        <button id="play-duel">
+          1v1 Duel
+          <small>A small map for two. Send the link to your opponent.</small>
+        </button>
         <button id="play-practice">
           Practice range
           <small>Movement course and shooting targets. No clock, targets do not shoot back.</small>
@@ -719,6 +736,7 @@
     <div id="dmgdir"></div>
     <div id="hurt"></div>
     <div id="death"></div>
+    <canvas id="minimap"></canvas>
     <div id="killfeed"></div>
     <div id="matchbar"></div>
     <div id="countdown"></div>

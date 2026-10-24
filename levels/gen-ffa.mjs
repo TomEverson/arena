@@ -779,8 +779,7 @@ for (const s of [1, -1]) {
 const level = {
   name: "ffa",
   version: 1,
-  // Looks: the FFA map is played at night (the client's sky, fog and lights; see main.ts).
-  sky: "night",
+  // Looks: no `sky`, so the FFA map is played by day under the morning sky (see main.ts).
   bounds: { min: [-HALF, -5, -HALF], max: [HALF, 40, HALF] },
   boxes,
   ramps,

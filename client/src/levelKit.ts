@@ -545,8 +545,8 @@ function groundKerbs(out: KitPlacer, b: LevelBox, solid: Solid): void {
   }
 }
 
-/** Where lane lines are painted: the avenues between the districts and the ring road. */
-const LANE_LINES = [-97, -33, 33, 97];
+/** Where lane lines are painted, per map: the FFA map's avenues and ring road. */
+const LANE_LINES: Record<string, readonly number[]> = { ffa: [-97, -33, 33, 97] };
 const DASH_EVERY = 4;
 
 /** Painted dashes down the middle of the avenues and the ring road, where the floor is clear. */
@@ -559,7 +559,7 @@ function laneDashes(out: KitPlacer, level: Level, solid: Solid): void {
     }
     return undefined;
   };
-  for (const line of LANE_LINES)
+  for (const line of LANE_LINES[level.name] ?? [])
     for (const alongX of [true, false])
       for (let t = -96; t <= 96; t += DASH_EVERY) {
         const x = alongX ? t : line;

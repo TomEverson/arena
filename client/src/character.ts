@@ -72,6 +72,8 @@ export interface BodyState {
   diveLeft?: number;
   /** Which way the body faces (radians, the figure's own yaw), instead of toward its movement. */
   yaw?: number;
+  /** Where it looks up (+) or down (-), radians (the camera's pitch): the upper body and gun follow. */
+  lookPitch?: number;
 }
 
 const FLASH_SECONDS = 0.09;
@@ -139,6 +141,19 @@ interface GunSpot {
 const GUN_HOLSTER: GunSpot = { x: 0.2, y: 0.02, z: 0.02, pitch: 1.4 }; // slung at the hip
 const GUN_LOW: GunSpot = { x: 0.05, y: 0.18, z: 0.12, pitch: 0.1 }; // held low and ready
 const GUN_AIM: GunSpot = { x: 0.06, y: 0.4, z: 0.14, pitch: 0 }; // up at the shoulder
+/**
+ * Scoped with the sniper: the rifle higher and in toward the cheek, so the scope is at the eye;
+ * the torso leans in and the head drops onto the stock. It comes up more slowly than a rifle's
+ * aim (SCOPE_BLEND_RATE), so others can see it happen.
+ */
+const GUN_SCOPE: GunSpot = { x: 0.035, y: 0.47, z: 0.18, pitch: 0 };
+const SCOPE_LEAN = 0.14; // radians the upper body leans in
+const SCOPE_HEAD_DOWN = 0.28; // radians the head tips down onto the stock
+const SCOPE_HEAD_CANT = 0.12; // and over toward it
+const SCOPE_BLEND_RATE = 6;
+/** How much of the look up or down the upper body shows, and the most it shows (radians). */
+const LOOK_PITCH_SHARE = 0.7;
+const LOOK_PITCH_MAX = 1.1;
 const GUN_MELEE: GunSpot = { x: -0.1, y: 0.38, z: 0.2, pitch: 0.9 }; // hanging from the left hand while the right punches
 /** The right fist during a punch, in the upper body's space: resting, wound back, struck. */
 const FIST_REST = [0.2, 0.16, 0.14] as const;
@@ -450,6 +465,10 @@ export class CharacterBody {
   private crouchW = 0;
   private dashW = 0;
   private aimW = 0;
+  /** How far into the sniper's scoped pose (0..1). */
+  private scopeW = 0;
+  /** The head's joint (Blockbench models only; the box-built bodies have their head on the upper body). */
+  private headPivot: THREE.Group | null = null;
   /** 0 = the rifle is slung and the arms are free; 1 = both hands on it (overshoots when drawing). */
   private holdW = 0;
   private equipT = 0;
@@ -639,7 +658,8 @@ export class CharacterBody {
     }) as [THREE.Group, THREE.Group];
     const upper = pivot(this.body, 0, HIP_Y);
     attach(upper, "upper");
-    attach(pivot(upper, 0, HEAD_Y), "head");
+    this.headPivot = pivot(upper, 0, HEAD_Y);
+    attach(this.headPivot, "head");
     const elbows: THREE.Group[] = [];
     const arms = (["l", "r"] as const).map((side, i) => {
       const shoulder = pivot(upper, (i === 0 ? -1 : 1) * SHOULDER_X, SHOULDER_Y);
@@ -1049,6 +1069,9 @@ export class CharacterBody {
       this.meleeT = this.meleeT + dt / MELEE_SECONDS >= 1 ? 0 : this.meleeT + dt / MELEE_SECONDS;
     const aiming = s.alive && armed && (s.aiming === true || this.shootT > 0);
     this.aimW += ((aiming ? 1 : 0) - this.aimW) * follow(BLEND_RATE, dt);
+    // Scoping with the sniper (aiming, not just the moment after a shot).
+    const scoping = s.alive && armed && s.aiming === true && this.lastWeapon === 1;
+    this.scopeW += ((scoping ? 1 : 0) - this.scopeW) * follow(SCOPE_BLEND_RATE, dt);
 
     // Walk/run cycle advances with distance, so feet keep pace with the ground.
     const runW = clamp01((this.speed - RUN_START) / (RUN_FULL - RUN_START));
@@ -1089,6 +1112,12 @@ export class CharacterBody {
     if (this.aimW > 0.001) {
       p.upperPitch = lerp(p.upperPitch, 0.05 - 0.08 * this.shootT, this.aimW);
     }
+    // Scoped, the torso leans into the rifle (the rifle is turned back level below).
+    p.upperPitch += SCOPE_LEAN * this.scopeW;
+    // The upper body (and the gun with it) leans with the aim: back to look up, forward to look down.
+    if (s.alive && s.lookPitch !== undefined)
+      p.upperPitch -=
+        LOOK_PITCH_SHARE * Math.max(-LOOK_PITCH_MAX, Math.min(LOOK_PITCH_MAX, s.lookPitch));
 
     // The rifle goes where the carry says (slung, low and ready, or up at the shoulder, with a
     // kick on each shot), and BOTH HANDS ARE SOLVED TO IT, so the arms follow the rifle in every
@@ -1102,6 +1131,14 @@ export class CharacterBody {
       (this.holdW > 0.02 || this.equipT > 0);
     const hw = this.holdW;
     const aw = this.aimW;
+    const sw = this.scopeW;
+    // Where the aimed gun goes: the shoulder, or with the sniper scoped, up at the eye.
+    const aimAt: GunSpot = {
+      x: lerp(GUN_AIM.x, GUN_SCOPE.x, sw),
+      y: lerp(GUN_AIM.y, GUN_SCOPE.y, sw),
+      z: lerp(GUN_AIM.z, GUN_SCOPE.z, sw),
+      pitch: GUN_AIM.pitch - SCOPE_LEAN * sw, // level, though the torso leans in
+    };
     const kick = this.shootT;
     // A melee swing is a punch: the rifle drops to the left hand at the hip and the right fist
     // winds back, strikes forward and returns (the hands are solved to the rifle and the fist).
@@ -1113,17 +1150,13 @@ export class CharacterBody {
     // the two sit either side of the body.)
     const pair = this.lastWeapon === 2;
     const gx =
-      lerp(lerp(lerp(GUN_HOLSTER.x, GUN_LOW.x, hw), GUN_AIM.x, aw), GUN_MELEE.x, mm) +
+      lerp(lerp(lerp(GUN_HOLSTER.x, GUN_LOW.x, hw), aimAt.x, aw), GUN_MELEE.x, mm) +
       (pair ? (SPEAR_PAIR_GAP / 2 - GUN_LOW.x) * hw * (1 - mm) : 0);
-    const gy = lerp(lerp(lerp(GUN_HOLSTER.y, GUN_LOW.y, hw), GUN_AIM.y, aw), GUN_MELEE.y, mm);
+    const gy = lerp(lerp(lerp(GUN_HOLSTER.y, GUN_LOW.y, hw), aimAt.y, aw), GUN_MELEE.y, mm);
     const gz =
-      lerp(lerp(lerp(GUN_HOLSTER.z, GUN_LOW.z, hw), GUN_AIM.z, aw), GUN_MELEE.z, mm) - 0.04 * kick;
+      lerp(lerp(lerp(GUN_HOLSTER.z, GUN_LOW.z, hw), aimAt.z, aw), GUN_MELEE.z, mm) - 0.04 * kick;
     const gp =
-      lerp(
-        lerp(lerp(GUN_HOLSTER.pitch, GUN_LOW.pitch, hw), GUN_AIM.pitch, aw),
-        GUN_MELEE.pitch,
-        mm,
-      ) -
+      lerp(lerp(lerp(GUN_HOLSTER.pitch, GUN_LOW.pitch, hw), aimAt.pitch, aw), GUN_MELEE.pitch, mm) -
       0.05 * kick;
     g.position.set(gx, gy, gz);
     g.rotation.set(gp, 0, 0);
@@ -1382,6 +1415,11 @@ export class CharacterBody {
     this.body.rotation.x = p.bodyPitch;
     this.body.position.set(0, p.bodyY, p.bodyZ);
     this.upper.rotation.x = p.upperPitch;
+    if (this.headPivot) {
+      // Scoped: the head drops onto the stock and cants toward it.
+      this.headPivot.rotation.x = SCOPE_HEAD_DOWN * this.scopeW;
+      this.headPivot.rotation.z = -SCOPE_HEAD_CANT * this.scopeW;
+    }
     this.upper.position.y = HIP_Y + p.upperY;
     this.legs[0].scale.y = p.legScale;
     this.legs[1].scale.y = p.legScale;

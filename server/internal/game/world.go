@@ -106,6 +106,7 @@ type Player struct {
 
 	ackSeq        uint32 // last input sequence simulated
 	lastQueuedSeq uint32 // highest input sequence accepted into the queue (duplicates are skipped)
+	aiming        bool   // the last input held aim down sights (others see the gun raised)
 	catchUpCredit float64
 	rematch       bool // voted for another match while the results are showing
 
@@ -410,6 +411,7 @@ func (w *World) stepPlayer(p *Player) {
 		// The weapon in hand sets run speed and the aim slowdown; the client's own values are ignored.
 		in.RunSpeedMult, in.ADSSpeedMult = movementMods(&p.Weapon)
 		wasRolling := p.State.RollT > 0
+		p.aiming = in.ADS
 		StepPlayer(&p.State, &in, &w.level.Collision, TickDT)
 		ctx := WeaponContext{HSpeed: hSpeed(&p.State), OnGround: p.State.OnGround, Crouching: p.State.Crouching, Sliding: p.State.Sliding, Grappling: p.State.Grappling}
 		shot := StepWeapon(&p.Weapon, &in, &ctx, TickDT)
@@ -437,7 +439,7 @@ func (p *Player) syncEntity() {
 	s := &p.State
 	p.Entity.X, p.Entity.Y, p.Entity.Z = s.X, s.Y, s.Z
 	p.Entity.Hero = p.Health.Hero
-	var f uint16
+	var f uint32
 	if s.Crouching {
 		f |= protocol.EntityFlagCrouching
 	}
@@ -470,6 +472,9 @@ func (p *Player) syncEntity() {
 	}
 	if p.Weapon.MeleeCooldown > WeaponMeleeCooldown-WeaponMeleeLock {
 		f |= protocol.EntityFlagMeleeing
+	}
+	if p.aiming && p.Weapon.Slot != emptyHands && p.Health.Alive {
+		f |= protocol.EntityFlagAiming // aiming down sights: others see the gun come up
 	}
 	switch {
 	case p.Weapon.Slot == emptyHands:

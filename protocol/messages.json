@@ -216,7 +216,7 @@
         "yaw": "f64",
         "pitch": "f64",
         "flags": {
-          "type": "u16",
+          "type": "u32",
           "doc": "Bit set of EntityFlags."
         },
         "kind": {
@@ -445,7 +445,8 @@
       "divePrep": 32768,
       "slashing": 4096,
       "holdingSniper": 1024,
-      "emptyHanded": 2048
+      "emptyHanded": 2048,
+      "aiming": 65536
     },
     "EventKinds": {
       "hit": 1,
@@ -545,7 +546,7 @@
         "maxPlayers": "u8",
         "mode": {
           "type": "string",
-          "doc": "The room's mode: ffa or practice."
+          "doc": "The room's mode: ffa, duel or practice."
         }
       }
     },

@@ -24,6 +24,8 @@ const (
 const (
 	ModeFFA      = "ffa"
 	ModePractice = "practice"
+	// ModeDuel is 1v1: two players on a small map of its own.
+	ModeDuel = "duel"
 )
 
 var (

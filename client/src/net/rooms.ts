@@ -19,12 +19,14 @@ export function roomLink(origin: string, pathname: string, code: string): string
   return `${origin}${pathname}?room=${encodeURIComponent(code)}`;
 }
 
-export type GameMode = "ffa" | "practice";
+/** The room modes: free-for-all, 1v1 on its own small map, and the practice range. */
+export type GameMode = "ffa" | "duel" | "practice";
+const MODES: readonly GameMode[] = ["ffa", "duel", "practice"];
 
-/** `?mode=practice` or `?mode=ffa` in the page URL: skip the start screen, or null. */
+/** `?mode=practice`, `?mode=duel` or `?mode=ffa` in the page URL: skip the start screen, or null. */
 export function modeFromUrl(search: string): GameMode | null {
   const mode = new URLSearchParams(search).get("mode")?.trim().toLowerCase();
-  return mode === "ffa" || mode === "practice" ? mode : null;
+  return MODES.find((m) => m === mode) ?? null;
 }
 
 /** Ask the server for a brand new room of this mode. Throws if the server cannot be reached or is full. */

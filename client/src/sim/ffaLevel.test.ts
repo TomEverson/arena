@@ -27,8 +27,8 @@ describe("the FFA map", () => {
     expect(level.targets).toHaveLength(0);
   });
 
-  it("carries its looks: night, a surface on every piece, district signs and props", () => {
-    expect(level.sky).toBe("night");
+  it("carries its looks: day, a surface on every piece, district signs and props", () => {
+    expect(level.sky).toBeUndefined();
     expect(level.boxes.every((b) => typeof b.surface === "string")).toBe(true);
     expect(level.ramps.every((r) => r.surface === "ramp")).toBe(true);
     // Every district's code is on the perimeter wall behind it and on the avenues into it.

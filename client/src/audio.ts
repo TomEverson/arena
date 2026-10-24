@@ -84,6 +84,10 @@ export class MoveSoundTracker {
 export class StepCounter {
   private last: { x: number; y: number; z: number } | null = null;
   private walked = 0;
+  /** Which way the last step went (radians: atan2 of the move along X and Z). */
+  heading = 0;
+  /** Which foot the last step was on: alternates -1 (left) and +1 (right). */
+  foot = 1;
 
   /** True when this move completes a footstep. */
   update(x: number, y: number, z: number): boolean {
@@ -93,9 +97,11 @@ export class StepCounter {
     const d = Math.hypot(x - l.x, z - l.z);
     const grounded = Math.abs(y - l.y) < 0.02;
     if (!grounded || d > 3) return false;
+    if (d > 1e-4) this.heading = Math.atan2(x - l.x, z - l.z);
     this.walked += d;
     if (this.walked < STRIDE) return false;
     this.walked -= STRIDE;
+    this.foot = -this.foot;
     return true;
   }
 }

@@ -63,6 +63,16 @@ Added 2026-10-14 with the container model (`client/src/containers.ts`). Muted on
 | NAVY | `#2f4b6e` | Blue containers |
 | NAVY_DARK | `#1d2f47` | Shadowed sides of their ribs |
 
+### Day sky: sky only
+
+Added 2026-10-16. Every map is played by day under a morning sky (a level's `sky: "night"` still gives the old moonlit night; no map uses it now). `main.ts` draws a dome that follows the camera, from HORIZON up through SKY_LOW to SKY straight up; the fog is the horizon colour, the light from above is BONE with a touch of SKY_LOW, and the sun is a warm, low BONE light from the east.
+
+| Name | Hex | Use |
+|---|---|---|
+| SKY | `#6fa3d8` | The sky straight up (softer than COBALT, so it never reads as a team) |
+| SKY_LOW | `#a9c8e6` | A third of the way up |
+| HORIZON | `#dde6ec` | The horizon and the day fog |
+
 ## Rules
 
 1. **Calm world, loud accents.** Accents stay small. If an accent covers a large area, it stops meaning anything.

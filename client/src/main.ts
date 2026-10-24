@@ -18,6 +18,7 @@ import { levelByName } from "./levels";
 import { FixedTimestep, TICK_RATE } from "./loop";
 import { MatchHud } from "./matchHud";
 import { canAct } from "./matchui";
+import { Minimap } from "./minimap";
 import { NetClient } from "./net/client";
 import { ServerClock } from "./net/clock";
 import { EventTracker, ShotTracker } from "./net/events";
@@ -101,10 +102,51 @@ const scene = new THREE.Scene();
 const fog = new THREE.Fog(PALETTE.HAZE, 100, 500);
 scene.fog = fog;
 const skyLight = new THREE.HemisphereLight(PALETTE.BONE, PALETTE.GRAPHITE, 1.2);
-const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+const WHITE = new THREE.Color(0xffffff);
+/** The day's light from above: mostly BONE with a touch of the sky's blue, so walls keep their colour. */
+const DAY_SKY_LIGHT = PALETTE.BONE.clone().lerp(PALETTE.SKY_LOW, 0.3);
+const sun = new THREE.DirectionalLight(WHITE, 1.5);
 scene.add(skyLight, sun);
 /** The night sky's colour: between INK and GRAPHITE, so roofs and towers still stand out against it. */
 const NIGHT = PALETTE.INK.clone().lerp(PALETTE.GRAPHITE, 0.45);
+
+/**
+ * The day sky: a dome just inside the camera's far plane that follows the camera, coloured from
+ * the pale HORIZON up through SKY_LOW to a morning SKY blue straight up. It ignores the fog (the
+ * fog is the horizon colour, so far buildings melt into it) and is drawn behind everything.
+ */
+const SKY_RADIUS = 450;
+const skyDome = (() => {
+  const geo = new THREE.SphereGeometry(SKY_RADIUS, 32, 16);
+  const pos = geo.getAttribute("position");
+  const colors: number[] = [];
+  const c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const up = Math.max(0, pos.getY(i) / SKY_RADIUS); // 0 at the horizon, 1 straight up
+    if (up < 0.3) c.copy(PALETTE.HORIZON).lerp(PALETTE.SKY_LOW, up / 0.3);
+    else c.copy(PALETTE.SKY_LOW).lerp(PALETTE.SKY, (up - 0.3) / 0.7);
+    colors.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  const dome = new THREE.Mesh(
+    geo,
+    new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      side: THREE.BackSide,
+      fog: false,
+      depthWrite: false,
+    }),
+  );
+  dome.renderOrder = -1;
+  dome.frustumCulled = false;
+  // Centred on whoever is looking, so the horizon never comes closer.
+  dome.onBeforeRender = (_r, _s, camera) => {
+    dome.position.copy(camera.position);
+    dome.updateMatrixWorld();
+  };
+  return dome;
+})();
+scene.add(skyDome);
 
 /**
  * The sky, fog and lights for a level's `sky`: day (the default) or "night". Night is moonlit,
@@ -113,16 +155,19 @@ const NIGHT = PALETTE.INK.clone().lerp(PALETTE.GRAPHITE, 0.45);
  */
 function applySky(sky: string | undefined): void {
   const night = sky === "night";
-  scene.background = night ? NIGHT : PALETTE.HAZE;
-  fog.color.copy(night ? NIGHT : PALETTE.HAZE);
+  skyDome.visible = !night;
+  scene.background = night ? NIGHT : PALETTE.HORIZON;
+  fog.color.copy(night ? NIGHT : PALETTE.HORIZON);
   fog.near = night ? 70 : 100;
   fog.far = night ? 420 : 500;
-  skyLight.color.copy(night ? PALETTE.HAZE : PALETTE.BONE);
+  // By day the light from above is a faintly blue white; the sun a warm, low morning sun from the east.
+  skyLight.color.copy(night ? PALETTE.HAZE : DAY_SKY_LIGHT);
   skyLight.groundColor.copy(night ? PALETTE.INK : PALETTE.GRAPHITE);
-  skyLight.intensity = night ? 0.85 : 1.2;
-  sun.intensity = night ? 0.75 : 1.5; // the moon
+  skyLight.intensity = night ? 0.85 : 1.25;
+  sun.color.copy(night ? WHITE : PALETTE.BONE);
+  sun.intensity = night ? 0.75 : 1.7; // the moon
   if (night) sun.position.set(-30, 40, -18);
-  else sun.position.set(20, 40, 10);
+  else sun.position.set(45, 22, 15);
 }
 
 /** A level's meshes: what you can touch, and its looks-only extras. */
@@ -134,6 +179,9 @@ function buildLevel(l: Level): THREE.Group {
 let levelMeshes = buildLevel(level);
 scene.add(levelMeshes);
 applySky(level.sky);
+/** The minimap, top right (minimap.ts). */
+const minimap = new Minimap();
+minimap.setLevel(level);
 
 /** Switch to another map: new collision world and new meshes (the old ones are dropped). */
 function useLevel(next: Level): void {
@@ -147,6 +195,7 @@ function useLevel(next: Level): void {
   levelMeshes = buildLevel(level);
   scene.add(levelMeshes);
   applySky(level.sky);
+  minimap.setLevel(level);
 }
 
 const view = new RetroRenderer(canvas, scene);
@@ -483,6 +532,11 @@ let roomCode = "";
 let myId = -1;
 let roomNote = "";
 let gameMode: GameMode = "ffa"; // the room's mode, from the server's welcome
+const MODE_NAMES: Record<GameMode, string> = {
+  ffa: "FFA",
+  duel: "1v1 Duel",
+  practice: "Practice range",
+};
 const practiceStats = new PracticeStats();
 const practiceEl = document.getElementById("practice") as HTMLDivElement;
 const menuEl = document.getElementById("menu") as HTMLDivElement;
@@ -635,7 +689,7 @@ function connectNet(connect: TransportFactory | string): void {
       roomCode = w.room;
       combatHud.setPlayerId(w.playerId);
       if (savedHero() !== HeroKinds.trooper) net?.sendHero(savedHero()); // who we were last time
-      gameMode = w.mode === "practice" ? "practice" : "ffa";
+      gameMode = w.mode === "practice" || w.mode === "duel" ? w.mode : "ffa";
       if (w.level !== level.name) {
         const next = levelByName(w.level);
         if (next) useLevel(next);
@@ -656,7 +710,11 @@ function connectNet(connect: TransportFactory | string): void {
       showHeroes(s.health.nextHero, midFight ? "Changing hero now respawns you." : "");
       match = s.match;
       scores = s.scores;
-      for (const sh of shotFeed.fresh(s.shots)) if (sh.actor !== myId) pendingShots.push(sh);
+      for (const sh of shotFeed.fresh(s.shots))
+        if (sh.actor !== myId) {
+          pendingShots.push(sh);
+          minimap.ping("shot", sh.x, sh.z); // where they fired from
+        }
       for (const e of events.fresh(s.events)) {
         combatHud.onEvent(e);
         if (e.kind === EventKinds.hurt && e.other === myId) {
@@ -739,6 +797,9 @@ function withUsername(start: () => void): void {
 document
   .getElementById("play-ffa")
   ?.addEventListener("click", () => withUsername(() => void startRoom("ffa")));
+document
+  .getElementById("play-duel")
+  ?.addEventListener("click", () => withUsername(() => void startRoom("duel")));
 document
   .getElementById("play-practice")
   ?.addEventListener("click", () => withUsername(() => void startRoom("practice")));
@@ -922,7 +983,11 @@ function updateSound(frameDt: number, renderTick: number, cam: THREE.Perspective
     if (!pose || pose.flags & EntityFlags.dead) continue;
     let counter = remoteSteps.get(id);
     if (!counter) remoteSteps.set(id, (counter = new StepCounter()));
-    if (counter.update(pose.x, pose.y, pose.z)) audio.move("step", 1, pose);
+    if (counter.update(pose.x, pose.y, pose.z)) {
+      audio.move("step", 1, pose);
+      if (Minimap.hears(player.x, player.z, pose.x, pose.z))
+        minimap.step(pose.x, pose.z, counter.heading, counter.foot);
+    }
   }
   for (const id of remoteSteps.keys()) if (!ids.has(id)) remoteSteps.delete(id);
 }
@@ -1065,12 +1130,18 @@ function frame(nowMs: number): void {
     frameDt,
     lines,
   );
-  for (const at of skillSounds.blasts) audio.explosion(at);
+  for (const at of skillSounds.blasts) {
+    audio.explosion(at);
+    minimap.ping("blast", at.x, at.z);
+  }
   for (const at of skillSounds.taken) audio.recharge(at);
   shellSoundIn -= frameDt;
   if (skillSounds.shelling.length > 0 && shellSoundIn <= 0) {
     shellSoundIn = SKILL.bombardInterval;
-    for (const at of skillSounds.shelling) audio.explosion(at, 0.5);
+    for (const at of skillSounds.shelling) {
+      audio.explosion(at, 0.5);
+      minimap.ping("blast", at.x, at.z);
+    }
   }
   // Other players' bullets start when the screen reaches the moment they were fired, and every
   // bullet on screen flies on (it ends at a wall or at a person, like the real one).
@@ -1125,8 +1196,9 @@ function frame(nowMs: number): void {
   cam.rotation.set(look.pitch + shake.pitch, look.yaw + shake.yaw, camRoll);
   const inMatch = match !== null && canAct(match.phase);
   combatHud.update(netMode === "online" ? health : null, inMatch);
+  minimap.update(frameDt, netMode === "online", player.x, player.z, look.yaw);
   matchHud.update(
-    netMode === "online" && gameMode === "ffa" ? match : null,
+    netMode === "online" && gameMode !== "practice" ? match : null,
     scores,
     myId,
     held.has("Tab"),
@@ -1134,7 +1206,7 @@ function frame(nowMs: number): void {
   );
   if (netMode === "online" && !roomInfoEl.querySelector(".err")) {
     const html =
-      `${gameMode === "practice" ? "Practice range" : "FFA"} · Room <b>${roomCode}</b> · ${match?.players ?? 0} player${match?.players === 1 ? "" : "s"} ` +
+      `${MODE_NAMES[gameMode]} · Room <b>${roomCode}</b> · ${match?.players ?? 0} player${match?.players === 1 ? "" : "s"} ` +
       `<button id="copylink">Copy invite link</button>${roomNote ? ` ${roomNote}` : ""}<br>${inviteLink()}`;
     if (roomInfoEl.innerHTML !== html) roomInfoEl.innerHTML = html;
   }

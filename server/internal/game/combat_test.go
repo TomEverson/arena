@@ -964,3 +964,20 @@ func TestClientsCannotChooseTheirOwnSpeed(t *testing.T) {
 		t.Fatalf("run speed with a forged multiplier = %v, want the real %v", got, float64(RunSpeed))
 	}
 }
+
+func TestOthersSeeAPlayerAim(t *testing.T) {
+	d := newDuel(t, nil, Vec3{}, Vec3{Z: -10})
+	d.step(&Input{ADS: true}, nil)
+	if d.a.Entity.Flags&protocol.EntityFlagAiming == 0 {
+		t.Fatal("aiming down sights: the entity should carry the aiming flag")
+	}
+	d.step(&Input{}, nil)
+	if d.a.Entity.Flags&protocol.EntityFlagAiming != 0 {
+		t.Fatal("let go of aim: the flag should clear")
+	}
+	// With empty hands there is nothing to raise.
+	d.step(&Input{ADS: true, Slot: 3}, nil)
+	if d.a.Entity.Flags&protocol.EntityFlagAiming != 0 {
+		t.Fatal("empty hands: no aiming flag")
+	}
+}

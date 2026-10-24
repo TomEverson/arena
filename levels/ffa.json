@@ -1,7 +1,6 @@
 {
   "name": "ffa",
   "version": 1,
-  "sky": "night",
   "bounds": {
     "min": [
       -100,

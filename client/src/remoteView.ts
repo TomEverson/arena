@@ -76,6 +76,12 @@ export class RemoteViews {
       s.divePrep = (pose.flags & EntityFlags.divePrep) !== 0;
       s.diveLeft = s.rolling ? this.diveLeft(pose, v, frameDt) : undefined;
       s.armed = !target && (pose.flags & EntityFlags.emptyHanded) === 0; // a target holds nothing
+      s.aiming = (pose.flags & EntityFlags.aiming) !== 0;
+      // A player faces where they look (the figure faces +Z, a camera looks down -Z at yaw 0)
+      // and leans with their aim up or down, so you can tell who is looking at you. A practice
+      // target has no look of its own: it turns toward its movement, or toward you.
+      s.yaw = target ? undefined : pose.yaw + Math.PI;
+      s.lookPitch = target ? undefined : pose.pitch;
       s.weapon =
         (pose.flags & EntityFlags.holdingSpear) !== 0
           ? 2

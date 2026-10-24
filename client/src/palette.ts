@@ -26,6 +26,11 @@ export const PALETTE_HEX = {
   RUST_DARK: "#5a2420", // the shadowed sides of their ribs
   NAVY: "#2f4b6e", // blue containers
   NAVY_DARK: "#1d2f47", // the shadowed sides of their ribs
+  // The day sky: a morning blue overhead fading to a pale horizon. Sky only, never on anything
+  // in the world (the blue is softer than COBALT, so it never reads as a team).
+  SKY: "#6fa3d8", // straight up
+  SKY_LOW: "#a9c8e6", // a third of the way up
+  HORIZON: "#dde6ec", // the horizon, and the day fog
 } as const;
 
 export type PaletteName = keyof typeof PALETTE_HEX;

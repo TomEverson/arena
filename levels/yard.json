@@ -1,0 +1,1357 @@
+{
+  "name": "yard",
+  "version": 1,
+  "bounds": {
+    "min": [
+      -30,
+      -3,
+      -30
+    ],
+    "max": [
+      30,
+      20,
+      30
+    ]
+  },
+  "boxes": [
+    {
+      "id": "floor-base",
+      "pos": [
+        0,
+        -2.5,
+        0
+      ],
+      "size": [
+        62,
+        1,
+        62
+      ],
+      "surface": "pit"
+    },
+    {
+      "id": "floor-n",
+      "pos": [
+        0,
+        -1,
+        -19
+      ],
+      "size": [
+        62,
+        2,
+        24
+      ],
+      "surface": "ground"
+    },
+    {
+      "id": "floor-s",
+      "pos": [
+        0,
+        -1,
+        19
+      ],
+      "size": [
+        62,
+        2,
+        24
+      ],
+      "surface": "ground"
+    },
+    {
+      "id": "floor-w",
+      "pos": [
+        -19,
+        -1,
+        0
+      ],
+      "size": [
+        24,
+        2,
+        14
+      ],
+      "surface": "ground"
+    },
+    {
+      "id": "floor-e",
+      "pos": [
+        19,
+        -1,
+        0
+      ],
+      "size": [
+        24,
+        2,
+        14
+      ],
+      "surface": "ground"
+    },
+    {
+      "id": "wall-n",
+      "pos": [
+        0,
+        6.5,
+        -30.5
+      ],
+      "size": [
+        62,
+        19,
+        1
+      ],
+      "surface": "panel"
+    },
+    {
+      "id": "wall-s",
+      "pos": [
+        0,
+        6.5,
+        30.5
+      ],
+      "size": [
+        62,
+        19,
+        1
+      ],
+      "surface": "panel"
+    },
+    {
+      "id": "wall-w",
+      "pos": [
+        -30.5,
+        6.5,
+        0
+      ],
+      "size": [
+        1,
+        19,
+        60
+      ],
+      "surface": "panel"
+    },
+    {
+      "id": "wall-e",
+      "pos": [
+        30.5,
+        6.5,
+        0
+      ],
+      "size": [
+        1,
+        19,
+        60
+      ],
+      "surface": "panel"
+    },
+    {
+      "id": "rim-n",
+      "pos": [
+        0,
+        0.6,
+        -7.5
+      ],
+      "size": [
+        16,
+        1.2,
+        1
+      ],
+      "surface": "stripe"
+    },
+    {
+      "id": "rim-s",
+      "pos": [
+        0,
+        0.6,
+        7.5
+      ],
+      "size": [
+        16,
+        1.2,
+        1
+      ],
+      "surface": "stripe"
+    },
+    {
+      "id": "rim-side-a",
+      "pos": [
+        -7.5,
+        0.6,
+        2
+      ],
+      "size": [
+        1,
+        1.2,
+        10
+      ],
+      "surface": "stripe"
+    },
+    {
+      "id": "rim-side-b",
+      "pos": [
+        7.5,
+        0.6,
+        -2
+      ],
+      "size": [
+        1,
+        1.2,
+        10
+      ],
+      "surface": "stripe"
+    },
+    {
+      "id": "crate-pit-a",
+      "pos": [
+        -3,
+        -1.4,
+        2
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "crate-pit-b",
+      "pos": [
+        3,
+        -1.4,
+        -2
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "deck-a",
+      "pos": [
+        0,
+        3.75,
+        -15
+      ],
+      "size": [
+        16,
+        0.5,
+        6
+      ],
+      "surface": "metal",
+      "glow": "edges"
+    },
+    {
+      "id": "deck-b",
+      "pos": [
+        0,
+        3.75,
+        15
+      ],
+      "size": [
+        16,
+        0.5,
+        6
+      ],
+      "surface": "metal",
+      "glow": "edges"
+    },
+    {
+      "id": "bridge",
+      "pos": [
+        0,
+        3.75,
+        0
+      ],
+      "size": [
+        3,
+        0.5,
+        24
+      ],
+      "surface": "metal",
+      "glow": "edges"
+    },
+    {
+      "id": "post-wn-a",
+      "pos": [
+        -7.6,
+        1.75,
+        -17.6
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-wn-b",
+      "pos": [
+        7.6,
+        1.75,
+        17.6
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-ws-a",
+      "pos": [
+        -7.6,
+        1.75,
+        -12.4
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-ws-b",
+      "pos": [
+        7.6,
+        1.75,
+        12.4
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-en-a",
+      "pos": [
+        7.6,
+        1.75,
+        -17.6
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-en-b",
+      "pos": [
+        -7.6,
+        1.75,
+        17.6
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-es-a",
+      "pos": [
+        7.6,
+        1.75,
+        -12.4
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "post-es-b",
+      "pos": [
+        -7.6,
+        1.75,
+        12.4
+      ],
+      "size": [
+        0.7999999999999998,
+        3.5,
+        0.8000000000000007
+      ],
+      "surface": "pillar"
+    },
+    {
+      "id": "box-long-a",
+      "pos": [
+        -17,
+        1.5,
+        -0.5
+      ],
+      "size": [
+        14,
+        3,
+        3
+      ],
+      "surface": "container"
+    },
+    {
+      "id": "box-long-b",
+      "pos": [
+        17,
+        1.5,
+        0.5
+      ],
+      "size": [
+        14,
+        3,
+        3
+      ],
+      "surface": "container"
+    },
+    {
+      "id": "box-stack-low-a",
+      "pos": [
+        -27.5,
+        1.5,
+        10
+      ],
+      "size": [
+        3,
+        3,
+        10
+      ],
+      "surface": "container"
+    },
+    {
+      "id": "box-stack-low-b",
+      "pos": [
+        27.5,
+        1.5,
+        -10
+      ],
+      "size": [
+        3,
+        3,
+        10
+      ],
+      "surface": "container"
+    },
+    {
+      "id": "box-stack-high-a-light",
+      "pos": [
+        -27.5,
+        4.5,
+        10
+      ],
+      "size": [
+        3,
+        3,
+        10
+      ],
+      "surface": "container-light"
+    },
+    {
+      "id": "box-stack-high-b-light",
+      "pos": [
+        27.5,
+        4.5,
+        -10
+      ],
+      "size": [
+        3,
+        3,
+        10
+      ],
+      "surface": "container-light"
+    },
+    {
+      "id": "block-a",
+      "pos": [
+        22,
+        1.75,
+        -23
+      ],
+      "size": [
+        8,
+        3.5,
+        6
+      ],
+      "surface": "concrete"
+    },
+    {
+      "id": "block-b",
+      "pos": [
+        -22,
+        1.75,
+        23
+      ],
+      "size": [
+        8,
+        3.5,
+        6
+      ],
+      "surface": "concrete"
+    },
+    {
+      "id": "step-a",
+      "pos": [
+        17,
+        0.6,
+        -23
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "concrete"
+    },
+    {
+      "id": "step-b",
+      "pos": [
+        -17,
+        0.6,
+        23
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "concrete"
+    },
+    {
+      "id": "wall-low-1-a",
+      "pos": [
+        -18,
+        1.25,
+        -8.5
+      ],
+      "size": [
+        4,
+        2.5,
+        1
+      ],
+      "surface": "barrier"
+    },
+    {
+      "id": "wall-low-1-b",
+      "pos": [
+        18,
+        1.25,
+        8.5
+      ],
+      "size": [
+        4,
+        2.5,
+        1
+      ],
+      "surface": "barrier"
+    },
+    {
+      "id": "wall-low-2-a",
+      "pos": [
+        3.5,
+        1.25,
+        -22
+      ],
+      "size": [
+        1,
+        2.5,
+        4
+      ],
+      "surface": "barrier"
+    },
+    {
+      "id": "wall-low-2-b",
+      "pos": [
+        -3.5,
+        1.25,
+        22
+      ],
+      "size": [
+        1,
+        2.5,
+        4
+      ],
+      "surface": "barrier"
+    },
+    {
+      "id": "crate-1-a",
+      "pos": [
+        13,
+        0.6,
+        -23
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "crate-1-b",
+      "pos": [
+        -13,
+        0.6,
+        23
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "crate-2-a",
+      "pos": [
+        -22,
+        0.6,
+        -10.5
+      ],
+      "size": [
+        4,
+        1.2,
+        1
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "crate-2-b",
+      "pos": [
+        22,
+        0.6,
+        10.5
+      ],
+      "size": [
+        4,
+        1.2,
+        1
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "crate-3-a",
+      "pos": [
+        -13,
+        0.6,
+        21
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "crate"
+    },
+    {
+      "id": "crate-3-b",
+      "pos": [
+        13,
+        0.6,
+        -21
+      ],
+      "size": [
+        2,
+        1.2,
+        2
+      ],
+      "surface": "crate"
+    }
+  ],
+  "ramps": [
+    {
+      "id": "pit-ramp-a",
+      "pos": [
+        -3,
+        -1,
+        -5.5
+      ],
+      "size": [
+        8,
+        2,
+        3
+      ],
+      "rises": "-x",
+      "surface": "ramp"
+    },
+    {
+      "id": "pit-ramp-b",
+      "pos": [
+        3,
+        -1,
+        5.5
+      ],
+      "size": [
+        8,
+        2,
+        3
+      ],
+      "rises": "+x",
+      "surface": "ramp"
+    },
+    {
+      "id": "deck-ramp-a",
+      "pos": [
+        12,
+        2,
+        -16.5
+      ],
+      "size": [
+        8,
+        4,
+        3
+      ],
+      "rises": "-x",
+      "surface": "ramp"
+    },
+    {
+      "id": "deck-ramp-b",
+      "pos": [
+        -12,
+        2,
+        16.5
+      ],
+      "size": [
+        8,
+        4,
+        3
+      ],
+      "rises": "+x",
+      "surface": "ramp"
+    }
+  ],
+  "controlPoints": [],
+  "spawnZones": [
+    {
+      "id": "spawn-corner-a",
+      "pos": [
+        -26,
+        0,
+        -26
+      ],
+      "size": [
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "spawn-corner-b",
+      "pos": [
+        26,
+        0,
+        26
+      ],
+      "size": [
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "spawn-flank-a",
+      "pos": [
+        -27,
+        0,
+        -6
+      ],
+      "size": [
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "spawn-flank-b",
+      "pos": [
+        27,
+        0,
+        6
+      ],
+      "size": [
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "spawn-wall-a",
+      "pos": [
+        0,
+        0,
+        -26
+      ],
+      "size": [
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "spawn-wall-b",
+      "pos": [
+        0,
+        0,
+        26
+      ],
+      "size": [
+        4,
+        1,
+        4
+      ]
+    }
+  ],
+  "targets": [],
+  "signs": [
+    {
+      "id": "sign-wall-N",
+      "text": "N",
+      "pos": [
+        0,
+        9,
+        -29.96
+      ],
+      "size": 5,
+      "face": "+z"
+    },
+    {
+      "id": "sign-wall-S",
+      "text": "S",
+      "pos": [
+        0,
+        9,
+        29.96
+      ],
+      "size": 5,
+      "face": "-z"
+    },
+    {
+      "id": "sign-wall-W",
+      "text": "W",
+      "pos": [
+        -29.96,
+        9,
+        0
+      ],
+      "size": 5,
+      "face": "+x"
+    },
+    {
+      "id": "sign-wall-E",
+      "text": "E",
+      "pos": [
+        29.96,
+        9,
+        0
+      ],
+      "size": 5,
+      "face": "-x"
+    }
+  ],
+  "props": [
+    {
+      "id": "lamp--28.8--28.8",
+      "kind": "lamp",
+      "pos": [
+        -28.8,
+        0,
+        -28.8
+      ],
+      "yaw": 0.7853981633974483
+    },
+    {
+      "id": "lamp-28.8--28.8",
+      "kind": "lamp",
+      "pos": [
+        28.8,
+        0,
+        -28.8
+      ],
+      "yaw": -0.7853981633974483
+    },
+    {
+      "id": "lamp--28.8-28.8",
+      "kind": "lamp",
+      "pos": [
+        -28.8,
+        0,
+        28.8
+      ],
+      "yaw": 2.356194490192345
+    },
+    {
+      "id": "lamp-28.8-28.8",
+      "kind": "lamp",
+      "pos": [
+        28.8,
+        0,
+        28.8
+      ],
+      "yaw": -2.356194490192345
+    },
+    {
+      "id": "lamp-0--28.8",
+      "kind": "lamp",
+      "pos": [
+        0,
+        0,
+        -28.8
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "lamp-0-28.8",
+      "kind": "lamp",
+      "pos": [
+        0,
+        0,
+        28.8
+      ],
+      "yaw": -3.141592653589793
+    },
+    {
+      "id": "lamp--28.8-0",
+      "kind": "lamp",
+      "pos": [
+        -28.8,
+        0,
+        0
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "lamp-28.8-0",
+      "kind": "lamp",
+      "pos": [
+        28.8,
+        0,
+        0
+      ],
+      "yaw": -1.5707963267948966
+    },
+    {
+      "id": "pipe-n",
+      "kind": "pipe",
+      "pos": [
+        0,
+        7,
+        -30
+      ],
+      "face": "+z",
+      "size": [
+        60,
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "id": "unit-n--20",
+      "kind": "unit",
+      "pos": [
+        -20,
+        5.5,
+        -30
+      ],
+      "face": "+z"
+    },
+    {
+      "id": "unit-n-20",
+      "kind": "unit",
+      "pos": [
+        20,
+        5.5,
+        -30
+      ],
+      "face": "+z"
+    },
+    {
+      "id": "pipe-s",
+      "kind": "pipe",
+      "pos": [
+        0,
+        7,
+        30
+      ],
+      "face": "-z",
+      "size": [
+        60,
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "id": "unit-s--20",
+      "kind": "unit",
+      "pos": [
+        -20,
+        5.5,
+        30
+      ],
+      "face": "-z"
+    },
+    {
+      "id": "unit-s-20",
+      "kind": "unit",
+      "pos": [
+        20,
+        5.5,
+        30
+      ],
+      "face": "-z"
+    },
+    {
+      "id": "pipe-w",
+      "kind": "pipe",
+      "pos": [
+        -30,
+        7,
+        0
+      ],
+      "face": "+x",
+      "size": [
+        60,
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "id": "unit-w--20",
+      "kind": "unit",
+      "pos": [
+        -30,
+        5.5,
+        -20
+      ],
+      "face": "+x"
+    },
+    {
+      "id": "unit-w-20",
+      "kind": "unit",
+      "pos": [
+        -30,
+        5.5,
+        20
+      ],
+      "face": "+x"
+    },
+    {
+      "id": "pipe-e",
+      "kind": "pipe",
+      "pos": [
+        30,
+        7,
+        0
+      ],
+      "face": "-x",
+      "size": [
+        60,
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "id": "unit-e--20",
+      "kind": "unit",
+      "pos": [
+        30,
+        5.5,
+        -20
+      ],
+      "face": "-x"
+    },
+    {
+      "id": "unit-e-20",
+      "kind": "unit",
+      "pos": [
+        30,
+        5.5,
+        20
+      ],
+      "face": "-x"
+    },
+    {
+      "id": "mast--30--30",
+      "kind": "mast",
+      "pos": [
+        -30.3,
+        16,
+        -30.3
+      ],
+      "size": [
+        0.25,
+        6,
+        0.25
+      ]
+    },
+    {
+      "id": "mast-30--30",
+      "kind": "mast",
+      "pos": [
+        30.3,
+        16,
+        -30.3
+      ],
+      "size": [
+        0.25,
+        6,
+        0.25
+      ]
+    },
+    {
+      "id": "mast--30-30",
+      "kind": "mast",
+      "pos": [
+        -30.3,
+        16,
+        30.3
+      ],
+      "size": [
+        0.25,
+        6,
+        0.25
+      ]
+    },
+    {
+      "id": "mast-30-30",
+      "kind": "mast",
+      "pos": [
+        30.3,
+        16,
+        30.3
+      ],
+      "size": [
+        0.25,
+        6,
+        0.25
+      ]
+    },
+    {
+      "id": "tower-0",
+      "kind": "tower",
+      "pos": [
+        5,
+        0,
+        89
+      ],
+      "size": [
+        18,
+        33,
+        23
+      ]
+    },
+    {
+      "id": "tower-1",
+      "kind": "tower",
+      "pos": [
+        44,
+        0,
+        66
+      ],
+      "size": [
+        23,
+        34,
+        17
+      ]
+    },
+    {
+      "id": "tower-2",
+      "kind": "tower",
+      "pos": [
+        73,
+        0,
+        50
+      ],
+      "size": [
+        18,
+        44,
+        20
+      ]
+    },
+    {
+      "id": "tower-3",
+      "kind": "tower",
+      "pos": [
+        92,
+        0,
+        23
+      ],
+      "size": [
+        20,
+        57,
+        19
+      ]
+    },
+    {
+      "id": "tower-4",
+      "kind": "tower",
+      "pos": [
+        112,
+        0,
+        -3
+      ],
+      "size": [
+        23,
+        31,
+        18
+      ]
+    },
+    {
+      "id": "tower-5",
+      "kind": "tower",
+      "pos": [
+        95,
+        0,
+        -43
+      ],
+      "size": [
+        15,
+        44,
+        25
+      ]
+    },
+    {
+      "id": "tower-6",
+      "kind": "tower",
+      "pos": [
+        62,
+        0,
+        -92
+      ],
+      "size": [
+        26,
+        32,
+        18
+      ]
+    },
+    {
+      "id": "tower-7",
+      "kind": "tower",
+      "pos": [
+        16,
+        0,
+        -75
+      ],
+      "size": [
+        17,
+        64,
+        16
+      ]
+    },
+    {
+      "id": "tower-8",
+      "kind": "tower",
+      "pos": [
+        -8,
+        0,
+        -118
+      ],
+      "size": [
+        23,
+        68,
+        23
+      ]
+    },
+    {
+      "id": "tower-9",
+      "kind": "tower",
+      "pos": [
+        -41,
+        0,
+        -89
+      ],
+      "size": [
+        21,
+        53,
+        19
+      ]
+    },
+    {
+      "id": "tower-10",
+      "kind": "tower",
+      "pos": [
+        -79,
+        0,
+        -70
+      ],
+      "size": [
+        19,
+        32,
+        23
+      ]
+    },
+    {
+      "id": "tower-11",
+      "kind": "tower",
+      "pos": [
+        -72,
+        0,
+        -27
+      ],
+      "size": [
+        22,
+        46,
+        21
+      ]
+    },
+    {
+      "id": "tower-12",
+      "kind": "tower",
+      "pos": [
+        -124,
+        0,
+        8
+      ],
+      "size": [
+        16,
+        37,
+        14
+      ]
+    },
+    {
+      "id": "tower-13",
+      "kind": "tower",
+      "pos": [
+        -77,
+        0,
+        44
+      ],
+      "size": [
+        18,
+        59,
+        20
+      ]
+    },
+    {
+      "id": "tower-14",
+      "kind": "tower",
+      "pos": [
+        -69,
+        0,
+        76
+      ],
+      "size": [
+        16,
+        55,
+        19
+      ]
+    },
+    {
+      "id": "tower-15",
+      "kind": "tower",
+      "pos": [
+        -27,
+        0,
+        73
+      ],
+      "size": [
+        22,
+        69,
+        14
+      ]
+    }
+  ]
+}

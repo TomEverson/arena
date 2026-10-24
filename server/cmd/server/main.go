@@ -28,6 +28,7 @@ func main() {
 	loss := flag.String("loss", "0%", "random packet loss, both directions (e.g. 3%)")
 	levelPath := flag.String("level", "../levels/ffa.json", "level JSON for FFA rooms (relative to the working directory)")
 	practiceLevelPath := flag.String("practice-level", "../levels/greybox.json", "level JSON for practice ranges")
+	duelLevelPath := flag.String("duel-level", "../levels/yard.json", "level JSON for 1v1 duel rooms")
 	noMatch := flag.Bool("no-match", false, "FFA rooms are always live: no waiting, countdown, timer or results")
 	countdown := flag.Duration("countdown", time.Duration(game.MatchCountdownSeconds*float64(time.Second)), "countdown before a match")
 	length := flag.Duration("match-length", time.Duration(game.MatchLengthSeconds*float64(time.Second)), "length of a match")
@@ -73,12 +74,19 @@ func main() {
 			log.Fatalf("loading practice level %q: %v", *practiceLevelPath, err)
 		}
 	}
+	duelLevel, err := level.Load(*duelLevelPath)
+	if err != nil {
+		log.Fatalf("loading duel level %q: %v", *duelLevelPath, err)
+	}
+	duelCfg := cfg // a duel is the same match, for two
+	duelCfg.MinPlayers, duelCfg.Capacity = 2, 2
 	rangeCfg := cfg // a practice range is always live, with the same room size
 	rangeCfg.Enabled = false
 	rooms := gameserver.NewRooms(ctx, gameserver.RoomsConfig{
 		Modes: map[string]gameserver.ModeConfig{
 			gameserver.ModeFFA:      {Level: lv, Match: cfg},
 			gameserver.ModePractice: {Level: practiceLevel, Match: rangeCfg, Practice: true},
+			gameserver.ModeDuel:     {Level: duelLevel, Match: duelCfg},
 		},
 		EmptyTimeout: *roomIdle,
 	})

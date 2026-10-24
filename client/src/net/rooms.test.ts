@@ -3,9 +3,10 @@ import { describe, expect, it } from "vitest";
 import { closeReason, modeFromUrl, roomFromUrl, roomLink } from "./rooms";
 
 describe("mode from the URL", () => {
-  it("accepts the two modes in any case", () => {
+  it("accepts the three modes in any case", () => {
     expect(modeFromUrl("?mode=practice")).toBe("practice");
     expect(modeFromUrl("?mode=FFA")).toBe("ffa");
+    expect(modeFromUrl("?mode=Duel")).toBe("duel");
     expect(modeFromUrl("?res=360&mode=Practice")).toBe("practice");
   });
 

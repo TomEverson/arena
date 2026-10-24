@@ -18,22 +18,23 @@ const (
 
 // EntityFlags bits.
 const (
-	EntityFlagCrouching     uint16 = 1
-	EntityFlagSliding       uint16 = 2
-	EntityFlagDashing       uint16 = 8
-	EntityFlagOnGround      uint16 = 16
-	EntityFlagMantling      uint16 = 32
-	EntityFlagDead          uint16 = 64
-	EntityFlagProtected     uint16 = 128
-	EntityFlagWallRunning   uint16 = 256
-	EntityFlagMeleeing      uint16 = 512
-	EntityFlagGrappling     uint16 = 4
-	EntityFlagHoldingSpear  uint16 = 8192
-	EntityFlagRolling       uint16 = 16384
-	EntityFlagDivePrep      uint16 = 32768
-	EntityFlagSlashing      uint16 = 4096
-	EntityFlagHoldingSniper uint16 = 1024
-	EntityFlagEmptyHanded   uint16 = 2048
+	EntityFlagCrouching     uint32 = 1
+	EntityFlagSliding       uint32 = 2
+	EntityFlagDashing       uint32 = 8
+	EntityFlagOnGround      uint32 = 16
+	EntityFlagMantling      uint32 = 32
+	EntityFlagDead          uint32 = 64
+	EntityFlagProtected     uint32 = 128
+	EntityFlagWallRunning   uint32 = 256
+	EntityFlagMeleeing      uint32 = 512
+	EntityFlagGrappling     uint32 = 4
+	EntityFlagHoldingSpear  uint32 = 8192
+	EntityFlagRolling       uint32 = 16384
+	EntityFlagDivePrep      uint32 = 32768
+	EntityFlagSlashing      uint32 = 4096
+	EntityFlagHoldingSniper uint32 = 1024
+	EntityFlagEmptyHanded   uint32 = 2048
+	EntityFlagAiming        uint32 = 65536
 )
 
 // EventKinds bits.
@@ -209,7 +210,7 @@ type Entity struct {
 	Yaw    float64 `json:"yaw"`
 	Pitch  float64 `json:"pitch"`
 	// Bit set of EntityFlags.
-	Flags uint16 `json:"flags"`
+	Flags uint32 `json:"flags"`
 	// One of EntityKinds. Skill objects are entities too: a grenade in flight (flags 1: it is the marker that calls a bombardment, not a frag grenade), a barrier (yaw 0 spans X, a quarter turn spans Z), a bombardment (flags 1 once the shells are falling), a practice-range recharge pickup (sent only while it can be taken), the point a grappling player is hooked to (teamId is that player's id), a thunder spear (yaw and pitch are the way it points; flags 1 once its fuse is lit: stuck in a wall, or bounced off a body).
 	Kind uint8 `json:"kind"`
 	// One of HeroKinds, for a player: which character to draw.
@@ -343,7 +344,7 @@ type Welcome struct {
 	// Room code (the link that lets a friend join is ?room=<code>).
 	Room       string `json:"room"`
 	MaxPlayers uint8  `json:"maxPlayers"`
-	// The room's mode: ffa or practice.
+	// The room's mode: ffa, duel or practice.
 	Mode string `json:"mode"`
 }
 

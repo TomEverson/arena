@@ -4,8 +4,9 @@
 > [04-game-design.md](../brainstorm/04-game-design.md). This file is the polished result.
 
 ## Game modes
-Two modes, chosen on the start screen (see `spec/phases/p1/m10.md`):
+Three modes, chosen on the start screen (see `spec/phases/p1/m10.md`):
 - **FFA deathmatch**: the competitive game described below.
+- **1v1 Duel** (added 2026-10-16): the same match (countdown, timer, results, rematch) for two players, on its own small map, the yard (60 x 60 m, every piece mirrored through the centre), so two players find each other within seconds. The FFA map was too big for two.
 - **Practice range**: an always-live sandbox with the movement course and shooting targets that do not shoot back, no timer or scoreboard, and a stats panel (time-to-kill, accuracy) for tuning and testing. Friends can share a range by link; players cannot damage each other there.
 
 ## Game mode: FFA Deathmatch
