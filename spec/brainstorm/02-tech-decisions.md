@@ -20,7 +20,7 @@ Movement code must exist twice (client prediction and server truth). Mitigations
 - **Shared test vectors** (recorded inputs + expected positions) run in both Go and TS test suites; CI fails on drift.
 - Use float64 in Go to match JS numbers. Bit-exact equality is not required; the server corrects, the client smooths.
 - Levels are shared JSON data, so geometry can't disagree.
-- Rejected alternative: Rust/Go to WASM for a single shared sim (too heavy and not vibe-code-friendly).
+- Rejected alternative: Rust/Go to WASM for a single shared sim (too heavy).
 
 ## Rejected / deferred
 - **Node server:** single-threaded; large matches would force splitting. Rejected in favor of Go.

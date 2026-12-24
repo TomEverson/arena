@@ -5,7 +5,7 @@
 ```
 arena/
   package.json, pnpm-workspace.yaml, turbo.json, .gitlab-ci.yml (CI not wired up yet)
-  AGENTS.md          rules for the AI coding tool
+  CONTRIBUTING.md    project rules and commands
   spec/
     brainstorm/      this folder: brainstorming and decisions
     docs/            design.md, architecture.md (polished)
@@ -44,7 +44,7 @@ arena/
 - `protocol/` and `shared/` are the single sources of truth for messages and tuning numbers; the generated files are never hand-edited. `pnpm test` fails if they are stale.
 - Movement is written twice (TypeScript reference, Go port) and locked together by `testvectors/`.
 
-## AGENTS.md rules (for vibe coding)
+## CONTRIBUTING.md rules
 - Server authoritative, client predicts; the server is input-driven
 - No allocations in the server tick loop
 - Movement function lives only in designated files

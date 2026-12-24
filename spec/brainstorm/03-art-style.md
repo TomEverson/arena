@@ -16,7 +16,7 @@ Low-res textures, fog and flat shading are cheap on integrated GPUs, and fog dou
 2. **CC0 asset packs** for props and weapons (Kenney, Quaternius, Poly Pizza, itch.io PS1 packs), loaded as glTF. The global shader unifies mismatched assets.
 3. **AI text/image-to-3D** (Meshy, Tripo, Rodin) for occasional hero assets. Downscaled textures plus PS1 shader hide the mess. Rigging and animation is the hidden cost; Mixamo for humanoids.
 4. **2D billboard sprite enemies** (Doom approach) as the cheapest route to enemy variety, at some cost to the Ultrakill look.
-5. **Level editor:** a tiny in-browser block editor (vibe-coded) or TrenchBroom.
+5. **Level editor:** a tiny in-browser block editor or TrenchBroom.
 
 ## The global look (shader checklist)
 - Low internal render resolution (about 427x240), nearest-neighbor upscale
