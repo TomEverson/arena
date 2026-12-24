@@ -1,0 +1,6 @@
+# Only what the server image needs.
+*
+!server
+!levels
+server/bin
+server/tmp

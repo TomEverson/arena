@@ -3,7 +3,7 @@
 ## Milestone 0: Spec and setup (current)
 - [x] Brainstorm direction, stack, art style, mode
 - [x] Write `spec/` docs
-- [ ] Run scaffold prompt: monorepo, Vite client, Go server, AGENTS.md, CI
+- [ ] Scaffold the repo: monorepo, Vite client, Go server, CONTRIBUTING.md, CI
 - [ ] Fill `docs/design.md` from `spec/04-game-design.md`
 
 ## Milestone 1: Local feel (no network)

@@ -8,7 +8,7 @@ A fast, Ultrakill-flavored 3D FPS that runs entirely in the browser: teams of 4-
 - **Genre:** 3D first-person shooter, multiplayer is mandatory.
 - **Social base requirement:** must be fun with the author's friend group (teams of 4-6, possibly more).
 - **Scale target:** 2 players for the baseline, then 32 (about 5 teams of 6), larger later.
-- **Dev approach:** mostly vibe coded; no 3D modeling skills or interest.
+- **Dev approach:** no 3D modeling skills or interest.
 - **Not an exact extraction shooter.** Extraction and battle-royale ideas are inspiration only.
 
 ## Design principles (derived from the friend-group requirement)

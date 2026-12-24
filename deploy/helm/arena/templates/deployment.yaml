@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "arena.labels" . | nindent 4 }}
+spec:
+  # Fixed at one: rooms live in this process's memory, so a second pod would not
+  # know the rooms of the first and players would get "room not found".
+  replicas: 1
+  # For the same reason, never run the old and new pod side by side.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "arena.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "arena.labels" . | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      # The server stops within 3 s of SIGTERM; a hung one should not hold up its restart.
+      terminationGracePeriodSeconds: 10
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - --addr=:8080
+            - --wt-addr=off # WebSocket only for now; WebTransport needs UDP and a certificate
+            - --level=/app/levels/ffa.json
+            - --practice-level=/app/levels/greybox.json
+            - --duel-level=/app/levels/yard.json
+            {{- with .Values.allowedOrigins }}
+            - --allowed-origins={{ join "," . }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 8080
+          # Ready: may receive traffic. Failing takes the pod out of the Service.
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          # Alive: failing restarts the container and ends every match, so it is more patient.
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

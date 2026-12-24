@@ -1,0 +1,18 @@
+image:
+  repository: arena-server
+  tag: "" # defaults to the chart's appVersion
+  pullPolicy: IfNotPresent
+
+service:
+  port: 8080
+
+# Host names the client is served from, besides localhost.
+allowedOrigins: []
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    # No CPU limit: throttling would make the 60 Hz tick loop stutter.
+    memory: 256Mi

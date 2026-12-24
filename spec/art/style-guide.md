@@ -277,7 +277,7 @@ Build in this order. Each layer is visible on its own.
 
 - Prefer code-generated visuals. Free assets are fine when they fit the palette.
 - Only use **CC0** assets, or **CC-BY** with credit. Record every asset in `CREDITS.md` (source, author, license).
-- Never put visual code in `client/src/sim/` (shared deterministic game logic; see `AGENTS.md`).
+- Never put visual code in `client/src/sim/` (shared deterministic game logic; see `CONTRIBUTING.md`).
 
 ## References
 

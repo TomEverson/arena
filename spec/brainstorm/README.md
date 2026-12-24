@@ -5,7 +5,7 @@ Living notes for the browser multiplayer FPS. This is where ideas, decisions and
 ## How to use this folder
 - Every file separates **Decided** (locked unless we explicitly revisit) from **Ideas** (candidates, not commitments) and **Open questions**.
 - When a decision changes, edit the file and add a line to the Decision Log below. Don't silently overwrite.
-- `AGENTS.md` and `docs/design.md` in the repo root should point here. Treat `spec/` as the source of truth for *why*, and `docs/` as the polished *what*.
+- `CONTRIBUTING.md` and `docs/design.md` in the repo root should point here. Treat `spec/` as the source of truth for *why*, and `docs/` as the polished *what*.
 
 ## Index
 | File | Contents |

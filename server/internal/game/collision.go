@@ -3,7 +3,7 @@ package game
 import "math"
 
 // Collision helpers: a line-for-line port of client/src/sim/collision.ts.
-// Part of the designated movement files (see AGENTS.md). No allocations.
+// Part of the designated movement files (see CONTRIBUTING.md). No allocations.
 
 const collisionTol = 1e-9
 
