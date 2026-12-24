@@ -347,14 +347,19 @@ func (w *World) AckSnapshot(id uint32, tick uint32) {
 }
 
 // Run drives Step from ticks until ctx is cancelled. Taking the tick source as
-// a channel lets tests drive the loop deterministically.
-func (w *World) Run(ctx context.Context, ticks <-chan time.Time) {
+// a channel lets tests drive the loop deterministically. observe is told how long
+// each Step took (nil to skip); like Step, it must not allocate.
+func (w *World) Run(ctx context.Context, ticks <-chan time.Time, observe func(time.Duration)) {
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-ticks:
+			start := time.Now()
 			w.Step()
+			if observe != nil {
+				observe(time.Since(start))
+			}
 		}
 	}
 }

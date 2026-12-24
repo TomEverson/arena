@@ -18,6 +18,10 @@ spec:
     metadata:
       labels:
         {{- include "arena.labels" . | nindent 8 }}
+      annotations:
+        # Prometheus finds the pod by these.
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
     spec:
       automountServiceAccountToken: false
       # The server stops within 3 s of SIGTERM; a hung one should not hold up its restart.
@@ -33,6 +37,7 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
             - --addr=:8080
+            - --metrics-addr=:9090
             - --wt-addr=off # WebSocket only for now; WebTransport needs UDP and a certificate
             - --level=/app/levels/ffa.json
             - --practice-level=/app/levels/greybox.json
@@ -43,6 +48,8 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+            - name: metrics
+              containerPort: 9090
           # Ready: may receive traffic. Failing takes the pod out of the Service.
           readinessProbe:
             httpGet:

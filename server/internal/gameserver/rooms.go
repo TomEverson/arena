@@ -52,6 +52,8 @@ type RoomsConfig struct {
 	EmptyTimeout time.Duration
 	// MaxRooms bounds memory and CPU.
 	MaxRooms int
+	// ObserveTick is told how long each tick of each room took; nil to skip.
+	ObserveTick func(time.Duration)
 }
 
 // Room is one running match.
@@ -152,7 +154,7 @@ func (m *Rooms) Create(mode string) (*Room, error) {
 	go func() {
 		ticker := time.NewTicker(time.Second / game.TickRate)
 		defer ticker.Stop()
-		world.Run(ctx, ticker.C)
+		world.Run(ctx, ticker.C, m.cfg.ObserveTick)
 	}()
 	m.rooms[code] = room
 	return room, nil
@@ -170,6 +172,17 @@ func (m *Rooms) Count() int {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return len(m.rooms)
+}
+
+// Players is how many players are seated, across all rooms.
+func (m *Rooms) Players() int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	n := 0
+	for _, r := range m.rooms {
+		n += r.Players()
+	}
+	return n
 }
 
 func (m *Rooms) reapLoop() {

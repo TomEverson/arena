@@ -1,0 +1,11 @@
+# Argo CD itself, trimmed for a small local cluster: no SSO, notifications or ApplicationSets.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0
+configs:
+  params:
+    # Plain HTTP: the UI is only reached through kubectl port-forward.
+    server.insecure: true

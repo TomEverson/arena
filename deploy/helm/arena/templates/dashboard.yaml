@@ -1,0 +1,11 @@
+# Grafana's sidecar loads any ConfigMap with this label.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-dashboard
+  labels:
+    {{- include "arena.labels" . | nindent 4 }}
+    grafana_dashboard: "1"
+data:
+  arena.json: |-
+    {{- .Files.Get "dashboards/arena.json" | nindent 4 }}

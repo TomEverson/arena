@@ -16,7 +16,7 @@ func TestTickLoop(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	ticks := make(chan time.Time)
 	done := make(chan struct{})
-	go func() { w.Run(ctx, ticks); close(done) }()
+	go func() { w.Run(ctx, ticks, nil); close(done) }()
 
 	const n = 8 // 4 snapshots == snapshotBuffers; an undrained client is skipped beyond that
 	for i := 0; i < n; i++ {

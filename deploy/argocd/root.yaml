@@ -1,0 +1,21 @@
+# Apply this once; Argo CD then installs everything in apps/ and keeps it matching Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]
+  source:
+    repoURL: https://github.com/TomEverson/arena
+    targetRevision: main
+    path: deploy/argocd/apps

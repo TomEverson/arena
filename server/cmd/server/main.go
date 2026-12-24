@@ -38,6 +38,7 @@ func main() {
 	wtCert := flag.String("wt-cert", "", "certificate file (PEM) for WebTransport: the real certificate of the host name players connect to. Without it a self-signed development certificate is made, which browsers accept by its hash")
 	wtKey := flag.String("wt-key", "", "private key file (PEM) for --wt-cert")
 	allowedOrigins := flag.String("allowed-origins", "", "comma-separated host names the client may be served from besides localhost (e.g. arena.example.com,*.example.com)")
+	metricsAddr := flag.String("metrics-addr", "", "listen address for Prometheus metrics at /metrics (e.g. :9090); empty turns them off")
 	flag.Parse()
 
 	lossFrac, err := netsim.ParseLoss(*loss)
@@ -82,6 +83,7 @@ func main() {
 	duelCfg.MinPlayers, duelCfg.Capacity = 2, 2
 	rangeCfg := cfg // a practice range is always live, with the same room size
 	rangeCfg.Enabled = false
+	ticks := gameserver.NewTickMetrics()
 	rooms := gameserver.NewRooms(ctx, gameserver.RoomsConfig{
 		Modes: map[string]gameserver.ModeConfig{
 			gameserver.ModeFFA:      {Level: lv, Match: cfg},
@@ -89,6 +91,7 @@ func main() {
 			gameserver.ModeDuel:     {Level: duelLevel, Match: duelCfg},
 		},
 		EmptyTimeout: *roomIdle,
+		ObserveTick:  ticks.Observe,
 	})
 	srv := &gameserver.Server{
 		Rooms:     rooms,
@@ -130,6 +133,15 @@ func main() {
 				log.Fatalf("webtransport: %v", err)
 			}
 		}()
+	}
+	if *metricsAddr != "" {
+		metricsSrv := &http.Server{Addr: *metricsAddr, Handler: srv.MetricsHandler(ticks), ReadHeaderTimeout: 5 * time.Second}
+		go func() {
+			if err := metricsSrv.ListenAndServe(); err != nil {
+				log.Fatalf("metrics: %v", err)
+			}
+		}()
+		log.Printf("metrics on %s/metrics", *metricsAddr)
 	}
 	httpSrv := &http.Server{Addr: *addr, Handler: srv.Handler()}
 
