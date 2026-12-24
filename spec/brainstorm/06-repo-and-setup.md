@@ -54,4 +54,3 @@ arena/
 Stop after step 6 (two browser tabs see each other move), then start the control-point work.
 
 ## Status
-- Scaffold prompt for Claude Code written (steps 1-3). Not yet run.
