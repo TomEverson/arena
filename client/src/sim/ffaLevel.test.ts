@@ -117,9 +117,10 @@ describe("the FFA map", () => {
 
   it("has steps up to the west catwalk and the south gantry (jump and mantle)", () => {
     // Run at the step and jump (mantle onto it), then run on and jump again (mantle onto the walkway).
+    // Stop there: running on from the gantry leads up to a spire's landing.
     const climbTo = (x: number, z: number, yaw: number) => {
       let s = spawnState(x, 0, z);
-      let top = 0;
+      const STEP = 3;
       for (let i = 0; i < 200; i++) {
         s = stepPlayer(
           s,
@@ -127,9 +128,9 @@ describe("the FFA map", () => {
           world,
           DT,
         );
-        if (s.onGround) top = Math.max(top, s.y);
+        if (s.onGround && s.y > STEP + 0.01) break;
       }
-      return top;
+      return s.y;
     };
     expect(climbTo(-21, -4, WEST), "catwalk").toBeCloseTo(5);
     expect(climbTo(-7.5, 29, 0), "gantry").toBeCloseTo(5.5);
@@ -268,27 +269,27 @@ describe("the FFA map", () => {
     let s = walk(0, -64.5, Math.PI, 330);
     expect(s.y, "spine, north half").toBeCloseTo(SKY);
     expect(s.z).toBeGreaterThan(-21.5);
-    s = walk(0, -11, Math.PI, 150);
+    s = walk(0, -11, Math.PI, 180);
     expect(s.y, "over the pit").toBeCloseTo(SKY);
     expect(s.z).toBeGreaterThan(11.5);
     s = walk(0, 21, Math.PI, 330);
     expect(s.y, "spine, south half").toBeCloseTo(SKY);
     expect(s.z).toBeGreaterThan(62);
     // The ring: each side, from one corner spire's balcony to the next one's.
-    s = walk(-59.5, -64.5, EAST, 950);
+    s = walk(-59.5, -64.5, EAST, 900);
     expect(s.y, "north side").toBeCloseTo(SKY);
     expect(s.x).toBeGreaterThan(59);
-    s = walk(-59.5, 64.5, EAST, 950);
+    s = walk(-59.5, 64.5, EAST, 900);
     expect(s.y, "south side").toBeCloseTo(SKY);
     expect(s.x).toBeGreaterThan(59);
-    s = walk(-66, -60, Math.PI, 950);
+    s = walk(-66, -60, Math.PI, 900);
     expect(s.y, "west side").toBeCloseTo(SKY);
     expect(s.z).toBeGreaterThan(59);
-    s = walk(66, -60, Math.PI, 950);
+    s = walk(66, -60, Math.PI, 900);
     expect(s.y, "east side").toBeCloseTo(SKY);
     expect(s.z).toBeGreaterThan(59);
     // And from the stairs onto the balcony: off the east end of the last landing but one.
-    s = walk(4.4, -16.5, EAST, 30);
+    s = walk(4.4, -16.5, EAST, 20);
     expect(s.y, "landing to balcony").toBeCloseTo(SKY);
     expect(s.x).toBeGreaterThan(6);
   });
